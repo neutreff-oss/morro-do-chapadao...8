@@ -1,0 +1,31 @@
+const express=require('express');
+const session=require('express-session');
+const bcrypt=require('bcryptjs');
+const Database=require('better-sqlite3');
+const fs=require('fs');
+const path=require('path');
+require('dotenv').config();
+const app=express(),db=new Database(path.join(__dirname,'chapadao.db'));
+if(!process.env.ADMIN_PASSWORD||!process.env.SESSION_SECRET){console.error('Configure ADMIN_PASSWORD e SESSION_SECRET no ambiente.');process.exit(1)}
+db.pragma('journal_mode = WAL');
+db.exec(`
+CREATE TABLE IF NOT EXISTS members(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,gameId TEXT UNIQUE NOT NULL,discord TEXT DEFAULT '',status TEXT DEFAULT 'active');
+CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY AUTOINCREMENT,data TEXT NOT NULL,status TEXT DEFAULT 'pending',createdAt TEXT NOT NULL);
+`);
+const insert=db.prepare('INSERT OR IGNORE INTO members(name,gameId) VALUES(?,?)');
+const seed=JSON.parse(fs.readFileSync(path.join(__dirname,'members-seed.json'),'utf8'));
+for(const m of seed)insert.run(m.name,m.gameId);
+const adminHash=bcrypt.hashSync(process.env.ADMIN_PASSWORD,12);
+app.use(express.json({limit:'100kb'}));
+app.use(session({name:'chap.sid',secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:1000*60*60*8}}));
+app.use(express.static(path.join(__dirname)));
+const adminOnly=(req,res,next)=>req.session.admin?next():res.status(401).json({error:'Faça login como administrador.'});
+app.post('/api/recruit',(req,res)=>{const d=req.body||{};const required=['nome','idade','nick','idJogo','discord','tempo','experiencia','motivo','eventos','horas','hierarquia','metas','ajuda','lealdade'];if(required.some(k=>!String(d[k]||'').trim()))return res.status(400).json({error:'Preencha todas as perguntas.'});const q=db.prepare('INSERT INTO applications(data,createdAt) VALUES(?,?)').run(JSON.stringify(d),new Date().toISOString());res.json({ok:true,id:q.lastInsertRowid})});
+app.post('/api/admin/login',(req,res)=>{const {password}=req.body||{};if(!bcrypt.compareSync(String(password||''),adminHash))return res.status(401).json({error:'E-mail ou senha incorretos.'});req.session.admin=true;res.json({ok:true})});
+app.post('/api/admin/logout',adminOnly,(req,res)=>req.session.destroy(()=>res.json({ok:true})));
+app.get('/api/admin/data',adminOnly,(req,res)=>{const applications=db.prepare("SELECT id,data,status,createdAt FROM applications ORDER BY id DESC").all().map(a=>({...a,...JSON.parse(a.data)}));const members=db.prepare("SELECT * FROM members ORDER BY name").all();res.json({applications:applications.filter(a=>a.status==='pending'),members})});
+app.post('/api/admin/recruitment/:id',adminOnly,(req,res)=>{const appRow=db.prepare('SELECT * FROM applications WHERE id=?').get(req.params.id);if(!appRow)return res.status(404).json({error:'Inscrição não encontrada.'});const {status}=req.body||{};if(!['approved','rejected'].includes(status))return res.status(400).json({error:'Decisão inválida.'});const d=JSON.parse(appRow.data);if(status==='approved'){db.prepare('INSERT INTO members(name,gameId,discord) VALUES(?,?,?) ON CONFLICT(gameId) DO UPDATE SET name=excluded.name,discord=excluded.discord').run(d.nick,d.idJogo,d.discord)}db.prepare('UPDATE applications SET status=? WHERE id=?').run(status,appRow.id);res.json({ok:true})});
+app.post('/api/admin/members/:id/discord',adminOnly,(req,res)=>{const discord=String((req.body||{}).discord||'').trim();if(!discord)return res.status(400).json({error:'Informe o apelido do Discord.'});const result=db.prepare('UPDATE members SET discord=? WHERE id=?').run(discord,req.params.id);if(!result.changes)return res.status(404).json({error:'Membro não encontrado.'});res.json({ok:true})});
+app.post('/api/member/login',(req,res)=>{const {discord,gameId}=req.body||{};const member=db.prepare("SELECT name,gameId,discord FROM members WHERE gameId=? AND lower(discord)=lower(?) AND status='active'").get(String(gameId||'').trim(),String(discord||'').trim());if(!member)return res.status(401).json({error:'Discord e ID não conferem com um cadastro ativo. Peça à administração para vincular seu Discord.'});req.session.member={gameId:member.gameId};res.json({member})});
+app.get('/api/health',(req,res)=>res.json({ok:true}));
+const port=process.env.PORT||3000;app.listen(port,()=>console.log('Portal Chapadão ativo na porta '+port));

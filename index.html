@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071008"><title>Morro do Chapadão | Portal Oficial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#" data-page="home"><span class="crown">♛</span><span><b>MORRO DO CHAPADÃO</b><small>PORTAL OFICIAL • LIFE CITY RP</small></span></a>
+<button class="hamb" id="hamb">☰</button><nav id="nav">
+<button data-page="home" class="active">INÍCIO</button><button data-page="recruit">RECRUTAMENTO</button>
+<button data-page="members">MEMBROS</button><button data-page="hierarchy">HIERARQUIA</button>
+<button data-page="member-login">ÁREA DO MEMBRO</button><button data-page="admin-login">PAINEL ADM</button>
+</nav></header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">♛ RESPEITO • UNIÃO • LEALDADE</div><h1>NOSSO MORRO.<br><em>NOSSA HISTÓRIA.</em></h1>
+<p>Bem-vindo ao portal oficial do Morro do Chapadão no Life City RP Mobile.</p>
+<div class="actions"><button class="btn green" data-page="recruit">QUERO SER RECRUTADO</button><button class="btn" data-page="member-login">JÁ SOU MEMBRO</button></div>
+<div class="hero-stats"><div><b>24</b><span>CADASTROS COM ID</span></div><div><b>OFICIAL</b><span>MORRO DO CHAPADÃO</span></div><div><b>RP MOBILE</b><span>LIFE CITY</span></div></div></div>
+<div class="tiles"><article class="panel"><span>01 / COMUNIDADE</span><h2>Uma só família</h2><p>Informações, orientações e comunicados em um só lugar.</p></article><article class="panel"><span>02 / ORGANIZAÇÃO</span><h2>Hierarquia</h2><p>Consulte os cargos e conheça a estrutura apresentada pela liderança.</p></article><article class="panel"><span>03 / PARTICIPAÇÃO</span><h2>Faça parte</h2><p>Preencha o formulário oficial e aguarde a avaliação.</p></article></div>
+<div class="discord panel"><div><span class="eyebrow">ACESSO EXCLUSIVO</span><h2>Comunidade oficial no Discord</h2><p>O convite fica disponível somente na área de membros.</p></div><span class="lock">🔒 RESTRITO</span></div>
+</section>
+<section id="recruit" class="page">
+<div class="section-head"><span class="eyebrow">ENTRADA DE NOVOS MEMBROS</span><h1>RECRUTAMENTO <em>OFICIAL</em></h1><p>Preencha com atenção. Todas as respostas serão avaliadas pela liderança.</p></div>
+<div class="panel"><div class="notice">🔥 Estamos recrutando pessoas com compromisso, respeito, lealdade e vontade de crescer junto com a comunidade. O preenchimento não garante aprovação.</div>
+<form id="recruitForm" class="form-grid">
+<div class="field"><label>1. Nome</label><input name="nome" required></div><div class="field"><label>2. Idade</label><input name="idade" type="number" min="13" max="99" required></div>
+<div class="field"><label>3. Nick no jogo</label><input name="nick" required></div><div class="field"><label>4. ID no jogo</label><input name="idJogo" required></div>
+<div class="field"><label>5. Discord</label><input name="discord" required></div><div class="field"><label>6. Há quanto tempo joga Life City RP Mobile?</label><input name="tempo" required></div>
+<div class="field full"><label>7. Já participou de alguma facção? Qual?</label><textarea name="experiencia" required></textarea></div>
+<div class="field full"><label>8. Por que deseja entrar na MORRO DO CHAPADÃO?</label><textarea name="motivo" required></textarea></div>
+<div class="field full"><label>9. Você consegue participar de reuniões, festas e eventos da nossa comunidade?</label><select name="eventos" required><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Depende da disponibilidade</option></select></div>
+<div class="field"><label>10. Quantas horas por dia costuma jogar?</label><input name="horas" required></div>
+<div class="field"><label>11. Sabe respeitar a hierarquia e as regras da comunidade?</label><select name="hierarquia" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div class="field full"><label>12. Está disposto a cumprir as metas e contribuir com a família?</label><select name="metas" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div class="field full"><label>13. O que faria se um membro da família estivesse precisando de ajuda?</label><textarea name="ajuda" required></textarea></div>
+<div class="field full"><label>14. Promete ser leal e respeitar todos os membros do MORRO DO CHAPADÃO?</label><select name="lealdade" required><option value="">Selecione</option><option>Sim, prometo</option><option>Não</option></select></div>
+<div class="field full"><label class="check"><input type="checkbox" required> Confirmo que respondi com sinceridade e aceito aguardar a avaliação da liderança.</label><button class="btn green wide">ENVIAR RECRUTAMENTO</button></div>
+</form><p class="muted">Responda com sinceridade • Não minta nas informações • Respeite todos os membros e a liderança • Aguarde a avaliação dos responsáveis.</p></div>
+</section>
+<section id="members" class="page"><div class="section-head"><span class="eyebrow">CADASTRO INICIAL</span><h1>MEMBROS <em>REGISTRADOS</em></h1><p>Somente perfis que aparecem com ID nas imagens enviadas foram incluídos. Nomes sem ID e contas de aplicativos foram deixados de fora.</p></div><div class="panel"><input id="memberSearch" class="search" placeholder="Pesquisar nome ou ID..."><div id="roster" class="roster"></div></div></section>
+<section id="hierarchy" class="page"><div class="section-head"><span class="eyebrow">ESTRUTURA ORGANIZACIONAL</span><h1>HIERARQUIA DO <em>CHAPADÃO</em></h1><p>Estrutura conforme o quadro enviado.</p></div><div class="panel poster"><img src="assets/hierarquia-chapadao.png" alt="Quadro de hierarquia do Morro do Chapadão"></div></section>
+<section id="member-login" class="page"><div class="section-head"><span class="eyebrow">ACESSO RESTRITO</span><h1>ÁREA DO <em>MEMBRO</em></h1><p>Entre com o Discord cadastrado e o ID do jogo.</p></div><div class="panel narrow"><form id="memberLoginForm" class="form-grid"><div class="field full"><label>Nome/apelido do Discord</label><input name="discord" required></div><div class="field full"><label>ID no jogo</label><input name="gameId" required></div><div class="field full"><button class="btn green wide">ENTRAR NA ÁREA DE MEMBROS</button></div></form><div id="memberContent" class="hide"></div></div></section>
+<section id="admin-login" class="page"><div class="section-head"><span class="eyebrow">GESTÃO DO PORTAL</span><h1>PAINEL <em>ADMINISTRATIVO</em></h1><p>Acesso protegido pelo servidor.</p></div><div class="panel narrow"><form id="adminLoginForm" class="form-grid"><div class="field full"><label>Senha administrativa</label><input name="password" type="password" required></div><div class="field full"><button class="btn green wide">ACESSAR PAINEL ADM</button></div></form><div id="adminContent" class="hide"></div></div></section>
+</main>
+<footer>© <span id="year"></span> MORRO DO CHAPADÃO • LIFE CITY RP MOBILE</footer>
+<div id="toast" class="toast"></div><script src="script.js"></script>
+</body></html>
